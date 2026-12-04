@@ -1,0 +1,14 @@
+# Normalizacja końców linii - repo jest rozwijane na Windows, a budowane w Linuksie (Docker, CI)
+* text=auto eol=lf
+
+# skrypty uruchamiane w Linuksie/kontenerach muszą mieć LF
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# skrypty Windows
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+*.pdf  binary
+*.png  binary
+*.jpg  binary

@@ -1,0 +1,18 @@
+# build
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# IDE / system
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# lokalne ustawienia (np. porty dla docker compose)
+.env
+
+# treść zadania od organizatora - nie publikujemy dokumentu firmy
+Zadanie.pdf
