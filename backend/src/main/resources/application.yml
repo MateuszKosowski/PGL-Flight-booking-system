@@ -1,0 +1,47 @@
+# Domyślna konfiguracja: lokalne uruchomienie bez Dockera (baza H2 w pamięci).
+# W docker-compose te wartości są nadpisywane zmiennymi środowiskowymi (SPRING_DATASOURCE_URL itd.).
+spring:
+  application:
+    name: flight-reservations
+  datasource:
+    url: jdbc:h2:mem:pgl;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # schematem zarządza Flyway (src/main/resources/db/migration)
+  flyway:
+    enabled: true
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 3000
+      mail.smtp.writetimeout: 3000
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+      accept-float-as-int: false        # "seatNumber": 2.5 -> 400 zamiast cichego obcięcia do 2
+    mapper:
+      accept-case-insensitive-enums: true   # "round_trip" == "ROUND_TRIP"
+
+app:
+  mail:
+    from: rezerwacje@pgl.local
+  demo-data:
+    enabled: true
+
+management:
+  health:
+    mail:
+      enabled: false   # niedostępny SMTP nie powinien oznaczać całej aplikacji jako "DOWN"
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
